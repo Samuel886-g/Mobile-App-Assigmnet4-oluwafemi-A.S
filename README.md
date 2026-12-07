@@ -1,56 +1,87 @@
-# Welcome to your Expo app 👋
+# mid-sem
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An Expo / React Native app built for the mid-semester project. It is a small clean-energy investing app with four tabs (Home, Energy, Invest, Feed), written in TypeScript with Expo Router.
 
-## Get started
+## Screenshots
 
-1. Install dependencies
+| iOS | Android |
+| --- | --- |
+| ![Home on iOS](screenshots/home-ios.png) | ![Home on Android](screenshots/home-android.png) |
 
-   ```bash
-   npm install
-   ```
+> Add your own screenshots to a `screenshots/` folder using the file names above.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Getting started
 
 ```bash
-npm run reset-project
+npm install
+npx expo start -c
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then press `i` for the iOS simulator, `a` for the Android emulator, or scan the QR code with Expo Go.
 
-### Other setup steps
+## Project structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+src/
+  app/
+    _layout.tsx        Root layout (hides the default header for the tabs)
+    list-perf.tsx      Task 1: ScrollView vs FlatList screen
+    (tabs)/            Home, Energy, Invest and Feed screens
+  theme.ts             Task 4: design tokens
+components/            StockCard, SectionHeader, InvestmentSummary, BottomNav, ...
+assets/images/         Backgrounds and card photos
+```
 
-## Learn more
+## Tasks
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. List performance (ScrollView vs FlatList)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+`src/app/list-perf.tsx` renders 1000 items using both `ScrollView` and `FlatList`, with the same row component and the same data, so the only difference is how the list mounts and recycles rows. Open it from **See all** on the Home screen.
 
-## Join the community
+Results measured with React Native's Perf Monitor:
 
-Join our community of developers creating universal apps.
+| List | Lowest UI fps | Lowest JS fps | Notes |
+| --- | --- | --- | --- |
+| ScrollView | _fill in_ | _fill in_ | _fill in_ |
+| FlatList | _fill in_ | _fill in_ | _fill in_ |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2. Flexbox layout
+
+The Home screen (`src/app/(tabs)/index.tsx`) is built with flexbox, using `feed.png` as a full-screen background with a dark tint for readability:
+
+- **Header and summary:** the investment summary card at the top.
+- **Scrollable body:** a vertical `ScrollView` with two horizontal card lists.
+- **Fixed footer:** the bottom tab bar (`components/BottomNav.tsx`), which stays in place while the body scrolls.
+
+The Feed screen (`src/app/(tabs)/feed.tsx`) uses the same approach with a header row, a scrollable body, and the headline pushed to the bottom using `justifyContent: "flex-end"`.
+
+### 3. Platform styling (shadow vs elevation)
+
+`components/StockCard.tsx` uses two nested views:
+
+- The outer view carries the platform depth from `theme.elevation.card`. It must not clip, because `overflow: "hidden"` removes the shadow on iOS.
+- The inner view clips the photo to the rounded corners.
+
+`elevation.card` in `src/theme.ts` uses `Platform.select`:
+
+- **iOS:** `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`.
+- **Android:** `elevation`, with a tinted `shadowColor` (API 28+ only; older versions show a plain grey shadow).
+
+Verified on:
+
+- [ ] iOS simulator
+- [ ] Android emulator
+
+### 4. Design tokens
+
+`src/theme.ts` holds every colour, spacing step, radius, font size, text style, shared layout size and the platform elevation. Components import from `@/theme` and contain no hardcoded values. Components using it include `StockCard`, `SectionHeader`, `InvestmentSummary` and `BottomNav`.
+
+## Tech stack
+
+- Expo and Expo Router
+- React Native with TypeScript
+- `react-native-safe-area-context`, `expo-image`, `@expo/vector-icons`
+
+## Author
+
+_Oluwafemi Ayodele Samuel, 24/1970 and Mobile Application_
