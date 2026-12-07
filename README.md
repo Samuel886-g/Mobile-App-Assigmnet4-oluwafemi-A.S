@@ -6,7 +6,7 @@ An Expo / React Native app built for the mid-semester project. It is a small cle
 
 | iOS | Android |
 | --- | --- |
-| ![Home on iOS](screenshots/home-ios.png) | ![screenshoot/home-andriod.png](screenshots/home-android.png) |
+| ![Home on iOS](Screenshots/home-ios.png) | ![Sreenshoot/home-andriod.png](Screenshots/home-android.png) |
 
 > Add your own screenshots to a `screenshots/` folder using the file names above.
 
