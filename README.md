@@ -6,7 +6,7 @@ An Expo / React Native app built for the mid-semester project. It is a small cle
 
 | iOS | Android |
 | --- | --- |
-| ![Home on iOS](screenshots/home-ios.png) | ![Home on Android](screenshots/home-android.png) |
+| ![Home on iOS](screenshots/home-ios.png) | ![home-andriod.png](screenshots/home-android.png) |
 
 > Add your own screenshots to a `screenshots/` folder using the file names above.
 
@@ -84,4 +84,5 @@ Verified on:
 
 ## Author
 
-_Oluwafemi Ayodele Samuel, 24/1970 and Mobile Application_
+_Oluwafemi Ayodele Samuel, 24/1970 and Mobile Application_git add README.md
+
